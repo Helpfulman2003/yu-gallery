@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>egg gallery</title>
+</head>
+
+<body>
+  <canvas id="canvas-webgl" class="canvas-webgl"></canvas>
+
+  <!-- Top toggle bar: Gallery & Speaker -->
+  <header class="top-bar">
+    <button type="button" id="btn-toggle-gallery" class="pill-btn pill-btn--hero" aria-expanded="false">
+      <span class="btn-dot"></span>
+      <span id="btn-toggle-label">Open Gallery</span>
+    </button>
+    <button type="button" id="btn-toggle-audio" class="pill-btn pill-btn--hero pill-btn--sound"
+      title="Toggle background music" aria-label="Toggle background music" aria-pressed="false">
+      <svg id="icon-sound" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+        <line x1="23" y1="9" x2="17" y2="15" />
+        <line x1="17" y1="9" x2="23" y2="15" />
+      </svg>
+    </button>
+  </header>
+
+  <audio id="bg-music" src="./audio/Yu.m4a" loop preload="metadata"></audio>
+
+  <!-- Infinite Gallery (hidden by default, shown when toggled) -->
+  <section class="slider" aria-label="Egg photo gallery" aria-hidden="true">
+    <div class="slides"></div>
+  </section>
+
+  <!-- Author credit & social links -->
+  <footer class="author-credit">
+    <span class="author-credit__text">
+      By <strong>YuuYu</strong>
+    </span>
+    <div class="author-credit__links">
+      <a href="https://x.com/yuu_juyu" target="_blank" rel="noopener noreferrer" title="X (YuuYu)" aria-label="X">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+          <path
+            d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+        </svg>
+      </a>
+      <a href="https://www.instagram.com/aduong.ayu/" target="_blank" rel="noopener noreferrer"
+        title="Instagram (aduong.ayu)" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Admin sign in & photo management controls -->
+  <div class="gallery-controls">
+    <button type="button" id="btn-auth" class="pill-btn pill-btn--icon" title="Admin sign in to manage photos"
+      aria-label="Admin sign in">
+      🔒
+    </button>
+    <button type="button" id="btn-add-photo" class="pill-btn pill-btn--primary" hidden>
+      + Add Photo
+    </button>
+    <button type="button" id="btn-toggle-drawer" class="pill-btn" hidden>
+      Photos (<span id="photo-count">0</span>)
+    </button>
+    <input type="file" id="file-input" accept="image/*" multiple hidden />
+  </div>
+
+  <!-- Admin login modal -->
+  <div id="auth-modal" class="auth-modal" hidden>
+    <form id="auth-form" class="auth-card">
+      <div class="auth-card__header">
+        <strong>Admin Sign In</strong>
+        <button type="button" id="btn-close-auth" class="icon-btn" aria-label="Close">
+          ✕
+        </button>
+      </div>
+      <p class="auth-card__desc">
+        Only authorized accounts can add or remove photos.
+      </p>
+      <input type="email" id="auth-email" placeholder="Email" autocomplete="email" required />
+      <input type="password" id="auth-password" placeholder="Password" autocomplete="current-password" required />
+      <p id="auth-error" class="auth-error" hidden></p>
+      <button type="submit" id="btn-auth-submit" class="pill-btn pill-btn--primary">
+        Sign In
+      </button>
+    </form>
+  </div>
+
+  <aside id="gallery-drawer" class="gallery-drawer" hidden>
+    <div class="gallery-drawer__header">
+      <div>
+        <strong>Egg Photo Gallery</strong>
+        <div id="storage-badge" class="storage-badge">Checking storage...</div>
+      </div>
+      <button type="button" id="btn-close-drawer" class="icon-btn" aria-label="Close">
+        ✕
+      </button>
+    </div>
+
+    <form id="url-form" class="url-form">
+      <input type="url" id="url-input" placeholder="Paste image URL (https://...) and press Enter" required />
+      <button type="submit" class="pill-btn pill-btn--small">Add</button>
+    </form>
+
+    <p class="gallery-drawer__hint">
+      Tip: Drag &amp; drop images anywhere or press Ctrl+V to add photos anytime. Scroll or drag to browse.
+    </p>
+
+    <div id="thumb-list" class="thumb-list"></div>
+
+    <div class="gallery-drawer__footer">
+      <button type="button" id="btn-clear-all" class="pill-btn pill-btn--danger">
+        Clear All Photos
+      </button>
+      <button type="button" id="btn-logout" class="pill-btn pill-btn--logout" hidden>
+        Sign Out
+      </button>
+    </div>
+  </aside>
+
+  <div id="drop-overlay" class="drop-overlay" hidden>
+    <div class="drop-overlay__box">Drop images here to add to Egg</div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

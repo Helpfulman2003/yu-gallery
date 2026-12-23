@@ -1,0 +1,24 @@
+{
+  "name": "threejs-egg",
+  "version": "1.0.0",
+  "description": "Standalone egg shader gallery with shared server storage",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "server": "node server.js",
+    "build": "vite build",
+    "start": "node server.js",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
+    "express": "^5.1.0",
+    "gsap": "^3.14.2",
+    "multer": "^2.0.2",
+    "three": "^0.175.0"
+  },
+  "devDependencies": {
+    "vite": "^6.3.5"
+  }
+}
